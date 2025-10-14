@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Adopción y Cuidado Animal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4a6cf7;
+            --primary-light: #6c8af9;
+            --primary-dark: #3a56c4;
+            --secondary: #10b981;
+            --secondary-light: #34d399;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1f2937;
+            --darker: #111827;
+            --light: #f8fafc;
+            --gray: #6b7280;
+            --white: #ffffff;
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --gradient: linear-gradient(135deg, #4a6cf7 0%, #6c8af9 100%);
+            --gradient-secondary: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+            --gradient-dark: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            --border-radius: 16px;
+            --border-radius-sm: 10px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 30px;
+            border-radius: var(--border-radius);
+            padding: 20px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 40px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text h1 {
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+
+        .logo-text p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--gradient-secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            background: var(--white);
+            padding: 10px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .nav-tab {
+            padding: 12px 20px;
+            background: transparent;
+            border: none;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-tab:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--white);
+        }
+
+        /* Dashboard Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-card-icon {
+            font-size: 32px;
+            padding: 12px;
+            border-radius: 10px;
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .stat-card-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-card-label {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card-trend {
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 5px;
+        }
+
+        .trend-up {
+            color: var(--secondary);
+        }
+
+        .trend-down {
+            color: var(--danger);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+            border-radius: var(--border-radius-sm);
+            box-shadow: var(--shadow);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--gradient);
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid var(--light);
+        }
+
+        tr:hover {
+            background: var(--light);
+        }
+
+        /* Badge */
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-primary {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--light);
+            border-radius: var(--border-radius-sm);
+            font-size: 14px;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Grid Layout */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* Pet Card */
+        .pet-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .pet-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pet-card-image {
+            width: 100%;
+            height: 200px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pet-card-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.1));
+        }
+
+        .pet-card-body {
+            padding: 20px;
+        }
+
+        .pet-card-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .pet-card-info {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .pet-card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--danger);
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 4px solid var(--light);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Alert */
+        .alert {
+            padding: 15px 20px;
+            border-radius: var(--border-radius-sm);
+            margin-bottom: 20px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid var(--danger);
+        }
+
+        .alert-info {
+            background: #dbeafe;
+            color: #1e40af;
+            border-left: 4px solid var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-radius: var(--border-radius);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo-text h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: var(--light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        /* Search and Filter */
+        .search-filter {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            background: var(--white);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .search-box input {
+            padding-left: 40px;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            height: 8px;
+            background: var(--light);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .pagination-btn {
+            padding: 8px 16px;
+            background: var(--white);
+            border: 1px solid var(--light);
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .pagination-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .pagination-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Skeleton Loading */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: var(--border-radius-sm);
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .skeleton-card {
+            height: 300px;
+            border-radius: var(--border-radius);
+        }
+
+        .skeleton-text {
+            height: 16px;
+            margin-bottom: 10px;
+        }
+
+        .skeleton-title {
+            height: 24px;
+            width: 70%;
+            margin-bottom: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+
+            .search-filter {
+                flex-direction: column;
+            }
+
+            .search-box {
+                min-width: 100%;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Chart Placeholder */
+        .chart-placeholder {
+            height: 300px;
+            background: var(--light);
+            border-radius: var(--border-radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 18px;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .quick-action-btn {
+            flex: 1;
+            min-width: 150px;
+            background: var(--white);
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .quick-action-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .quick-action-icon {
+            font-size: 30px;
+            padding: 15px;
+            border-radius: 50%;
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .quick-action-text {
+            font-weight: 600;
+            color: var(--dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-paw"></i></div>
+                    <div class="logo-text">
+                        <h1>Sistema de Adopción Animal</h1>
+                        <p>Conectando mascotas con hogares amorosos</p>
+                    </div>
+                </div>
+                <div class="user-info" id="userInfo">
+                    <button class="btn btn-primary" onclick="showLoginModal()"><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</button>
+                    <button class="btn btn-secondary" onclick="showRegisterModal()"><i class="fas fa-user-plus"></i> Registrarse</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Alert -->
+        <div id="alertContainer"></div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <div class="quick-action-btn" onclick="showSection('mascotas')">
+                <div class="quick-action-icon"><i class="fas fa-paw"></i></div>
+                <div class="quick-action-text">Ver Mascotas</div>
+            </div>
+            <div class="quick-action-btn" onclick="showSection('adopciones')">
+                <div class="quick-action-icon"><i class="fas fa-heart"></i></div>
+                <div class="quick-action-text">Adoptar</div>
+            </div>
+            <div class="quick-action-btn" onclick="showSection('donaciones')">
+                <div class="quick-action-icon"><i class="fas fa-donate"></i></div>
+                <div class="quick-action-text">Donar</div>
+            </div>
+            <div class="quick-action-btn" onclick="showSection('fundaciones')">
+                <div class="quick-action-icon"><i class="fas fa-building"></i></div>
+                <div class="quick-action-text">Fundaciones</div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('dashboard')"><i class="fas fa-chart-bar"></i> Dashboard</button>
+            <button class="nav-tab" onclick="showSection('mascotas')"><i class="fas fa-paw"></i> Mascotas</button>
+            <button class="nav-tab" onclick="showSection('adopciones')"><i class="fas fa-heart"></i> Adopciones</button>
+            <button class="nav-tab" onclick="showSection('donaciones')"><i class="fas fa-donate"></i> Donaciones</button>
+            <button class="nav-tab" onclick="showSection('fundaciones')"><i class="fas fa-building"></i> Fundaciones</button>
+            <button class="nav-tab" onclick="showSection('seguimientos')"><i class="fas fa-clipboard-check"></i> Seguimientos</button>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="content-section active">
+            <div class="dashboard-grid" id="statsGrid">
+                <div class="skeleton skeleton-card"></div>
+                <div class="skeleton skeleton-card"></div>
+                <div class="skeleton skeleton-card"></div>
+                <div class="skeleton skeleton-card"></div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-chart-line"></i> KPIs de Adopción (Últimos 12 meses)</h3>
+                    </div>
+                    <div class="chart-placeholder">
+                        <i class="fas fa-chart-bar"></i> Gráfico de adopciones
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-chart-pie"></i> KPIs de Donaciones (Últimos 12 meses)</h3>
+                    </div>
+                    <div class="chart-placeholder">
+                        <i class="fas fa-chart-pie"></i> Gráfico de donaciones
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-trophy"></i> Performance de Fundaciones</h3>
+                </div>
+                <div class="table-container">
+                    <table id="fundacionesPerformanceTable">
+                        <thead>
+                            <tr>
+                                <th>Fundación</th>
+                                <th>Ciudad</th>
+                                <th>Ocupación</th>
+                                <th>Mascotas Disponibles</th>
+                                <th>Adopciones (Año)</th>
+                                <th>Donaciones (Año)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fundacionesPerformanceBody">
+                            <tr>
+                                <td colspan="6">
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mascotas Section -->
+        <div id="mascotas" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-paw"></i> Mascotas Disponibles</h3>
+                    <button class="btn btn-primary" onclick="showAddPetModal()"><i class="fas fa-plus"></i> Agregar Mascota</button>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="search-filter">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="form-input" id="searchMascotas" placeholder="Buscar mascotas..." onkeyup="debounceSearch()">
+                    </div>
+                    <select class="form-select" id="filterEspecie" onchange="loadMascotas()">
+                        <option value="">Todas las especies</option>
+                        <option value="perro">Perro</option>
+                        <option value="gato">Gato</option>
+                    </select>
+                    <select class="form-select" id="filterTamano" onchange="loadMascotas()">
+                        <option value="">Todos los tamaños</option>
+                        <option value="pequeno">Pequeño</option>
+                        <option value="mediano">Mediano</option>
+                        <option value="grande">Grande</option>
+                    </select>
+                    <select class="form-select" id="filterEdad" onchange="loadMascotas()">
+                        <option value="">Todas las edades</option>
+                        <option value="cachorro">Cachorro</option>
+                        <option value="joven">Joven</option>
+                        <option value="adulto">Adulto</option>
+                        <option value="senior">Senior</option>
+                    </select>
+                </div>
+
+                <div class="grid-3" id="mascotasGrid">
+                    <!-- Skeleton loading -->
+                    <div class="skeleton skeleton-card"></div>
+                    <div class="skeleton skeleton-card"></div>
+                    <div class="skeleton skeleton-card"></div>
+                    <div class="skeleton skeleton-card"></div>
+                    <div class="skeleton skeleton-card"></div>
+                    <div class="skeleton skeleton-card"></div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="mascotasPagination">
+                    <!-- Pagination will be generated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Other sections remain similar but with skeleton loading -->
+        <!-- Adopciones Section -->
+        <div id="adopciones" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-heart"></i> Solicitudes de Adopción</h3>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Mascota</th>
+                                <th>Usuario</th>
+                                <th>Fundación</th>
+                                <th>Fecha Solicitud</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adopcionesTableBody">
+                            <tr>
+                                <td colspan="7">
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Donaciones Section -->
+        <div id="donaciones" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-donate"></i> Donaciones</h3>
+                    <button class="btn btn-primary" onclick="showDonationModal()"><i class="fas fa-plus"></i> Nueva Donación</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Fundación</th>
+                                <th>Monto</th>
+                                <th>Método</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="donacionesTableBody">
+                            <tr>
+                                <td colspan="6">
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fundaciones Section -->
+        <div id="fundaciones" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-building"></i> Fundaciones Registradas</h3>
+                </div>
+                <div class="grid-2" id="fundacionesGrid">
+                    <div class="skeleton skeleton-card"></div>
+                    <div class="skeleton skeleton-card"></div>
+                    <div class="skeleton skeleton-card"></div>
+                    <div class="skeleton skeleton-card"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seguimientos Section -->
+        <div id="seguimientos" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-clipboard-check"></i> Seguimientos Post-Adopción</h3>
+                    <button class="btn btn-primary" onclick="showFollowUpModal()"><i class="fas fa-plus"></i> Nuevo Seguimiento</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Mascota</th>
+                                <th>Fecha</th>
+                                <th>Tipo</th>
+                                <th>Estado Mascota</th>
+                                <th>Observaciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="seguimientosTableBody">
+                            <tr>
+                                <td colspan="6">
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-icon"><i class="fas fa-paw"></i></div>
+                    <div class="footer-logo-text">
+                        <h3>Sistema de Adopción Animal</h3>
+                        <p>Conectando mascotas con hogares amorosos</p>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Términos de servicio</a>
+                    <a href="#">Política de privacidad</a>
+                    <a href="#">Contacto</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Login -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Iniciar Sesión</h3>
+                <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <form onsubmit="login(event)">
+                <div class="form-group">
+                    <label class="form-label">Correo Electrónico</label>
+                    <input type="email" class="form-input" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Contraseña</label>
+                    <input type="password" class="form-input" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Iniciar Sesión</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Register -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Registrarse</h3>
+                <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+            </div>
+            <form onsubmit="register(event)">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" class="form-input" id="regNombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Apellido</label>
+                        <input type="text" class="form-input" id="regApellido" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Correo Electrónico</label>
+                    <input type="email" class="form-input" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Teléfono</label>
+                    <input type="tel" class="form-input" id="regTelefono">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Ciudad</label>
+                    <input type="text" class="form-input" id="regCiudad">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Contraseña</label>
+                    <input type="password" class="form-input" id="regPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Registrarse</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Constantes y variables globales
+        const API_URL = 'http://localhost:3000/api';
+        let authToken = localStorage.getItem('authToken');
+        let currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+        
+        // Cache para almacenar datos ya cargados
+        const dataCache = {
+            dashboard: null,
+            mascotas: null,
+            adopciones: null,
+            donaciones: null,
+            fundaciones: null,
+            seguimientos: null
+        };
+        
+        // Variables de paginación
+        let mascotasCurrentPage = 1;
+        const mascotasPerPage = 6;
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            if (authToken && currentUser) {
+                updateUserInfo();
+                loadDashboard();
+            } else {
+                loadPublicData();
+            }
+            
+            // Precargar datos de secciones no activas
+            setTimeout(() => {
+                if (!dataCache.mascotas) preloadData('mascotas');
+                if (!dataCache.fundaciones) preloadData('fundaciones');
+            }, 1000);
+        });
+
+        // Precarga de datos para mejorar la experiencia
+        function preloadData(section) {
+            if (dataCache[section]) return;
+            
+            switch(section) {
+                case 'mascotas':
+                    fetchMascotasData().then(data => {
+                        dataCache.mascotas = data;
+                    });
+                    break;
+                case 'fundaciones':
+                    fetchFundacionesData().then(data => {
+                        dataCache.fundaciones = data;
+                    });
+                    break;
+            }
+        }
+
+        // Función de debounce para búsquedas
+        let searchTimeout;
+        function debounceSearch() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                loadMascotas();
+            }, 500);
+        }
+
+        // Mostrar/ocultar secciones
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+
+            // Cargar datos para la sección
+            switch(sectionId) {
+                case 'dashboard':
+                    loadDashboard();
+                    break;
+                case 'mascotas':
+                    loadMascotas();
+                    break;
+                case 'adopciones':
+                    loadAdopciones();
+                    break;
+                case 'donaciones':
+                    loadDonaciones();
+                    break;
+                case 'fundaciones':
+                    loadFundaciones();
+                    break;
+                case 'seguimientos':
+                    loadSeguimientos();
+                    break;
+            }
+        }
+
+        // Autenticación
+        async function login(e) {
+            e.preventDefault();
+            const correo = document.getElementById('loginEmail').value;
+            const contrasena = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ correo, contrasena })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    authToken = data.token;
+                    currentUser = data.user;
+                    localStorage.setItem('authToken', authToken);
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    
+                    closeModal('loginModal');
+                    updateUserInfo();
+                    showAlert('Sesión iniciada correctamente', 'success');
+                    loadDashboard();
+                } else {
+                    showAlert(data.error || 'Error al iniciar sesión', 'error');
+                }
+            } catch (error) {
+                showAlert('Error de conexión', 'error');
+            }
+        }
+
+        async function register(e) {
+            e.preventDefault();
+            
+            const userData = {
+                nombre: document.getElementById('regNombre').value,
+                apellido: document.getElementById('regApellido').value,
+                correo: document.getElementById('regEmail').value,
+                telefono: document.getElementById('regTelefono').value,
+                ciudad: document.getElementById('regCiudad').value,
+                contrasena: document.getElementById('regPassword').value
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(userData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    closeModal('registerModal');
+                    showAlert('Registro exitoso. Por favor inicia sesión', 'success');
+                    showLoginModal();
+                } else {
+                    showAlert(data.error || 'Error al registrarse', 'error');
+                }
+            } catch (error) {
+                showAlert('Error de conexión', 'error');
+            }
+        }
+
+        function logout() {
+            authToken = null;
+            currentUser = null;
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('currentUser');
+            updateUserInfo();
+            showAlert('Sesión cerrada', 'info');
+            loadPublicData();
+        }
+
+        function updateUserInfo() {
+            const userInfoDiv = document.getElementById('userInfo');
+            if (currentUser) {
+                userInfoDiv.innerHTML = `
+                    <div class="user-avatar">${currentUser.nombre[0]}${currentUser.apellido[0]}</div>
+                    <div>
+                        <strong>${currentUser.nombre} ${currentUser.apellido}</strong>
+                        <p style="font-size: 12px; color: #6b7280;">${currentUser.rol}</p>
+                    </div>
+                    <button class="btn btn-danger" onclick="logout()">Cerrar Sesión</button>
+                `;
+            } else {
+                userInfoDiv.innerHTML = `
+                    <button class="btn btn-primary" onclick="showLoginModal()"><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</button>
+                    <button class="btn btn-secondary" onclick="showRegisterModal()"><i class="fas fa-user-plus"></i> Registrarse</button>
+                `;
+            }
+        }
+
+        // Cargar Dashboard
+        async function loadDashboard() {
+            // Mostrar datos cacheados si existen
+            if (dataCache.dashboard) {
+                renderDashboard(dataCache.dashboard);
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/dashboard/stats`);
+                const stats = await response.json();
+                
+                dataCache.dashboard = stats;
+                renderDashboard(stats);
+                loadFundacionesPerformance();
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+                showAlert('Error al cargar el dashboard', 'error');
+            }
+        }
+
+        function renderDashboard(stats) {
+            const statsGrid = document.getElementById('statsGrid');
+            statsGrid.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-icon"><i class="fas fa-paw"></i></div>
+                    </div>
+                    <div class="stat-card-value">${stats.mascotas_disponibles || 0}</div>
+                    <div class="stat-card-label">Mascotas Disponibles</div>
+                    <div class="stat-card-trend trend-up"><i class="fas fa-arrow-up"></i> 12% desde el mes pasado</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-icon"><i class="fas fa-heart"></i></div>
+                    </div>
+                    <div class="stat-card-value">${stats.adopciones_mes_actual || 0}</div>
+                    <div class="stat-card-label">Adopciones (Este Mes)</div>
+                    <div class="stat-card-trend trend-up"><i class="fas fa-arrow-up"></i> 8% desde el mes pasado</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-icon"><i class="fas fa-donate"></i></div>
+                    </div>
+                    <div class="stat-card-value">${(stats.donaciones_mes_actual || 0).toLocaleString()}</div>
+                    <div class="stat-card-label">Donaciones (Este Mes)</div>
+                    <div class="stat-card-trend trend-up"><i class="fas fa-arrow-up"></i> 15% desde el mes pasado</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-icon"><i class="fas fa-chart-line"></i></div>
+                    </div>
+                    <div class="stat-card-value">${stats.tasa_adopcion_mes || 0}%</div>
+                    <div class="stat-card-label">Tasa de Adopción</div>
+                    <div class="stat-card-trend trend-down"><i class="fas fa-arrow-down"></i> 2% desde el mes pasado</div>
+                </div>
+            `;
+        }
+
+        async function loadFundacionesPerformance() {
+            try {
+                const response = await fetch(`${API_URL}/dashboard/fundaciones-performance`);
+                const fundaciones = await response.json();
+
+                const tbody = document.getElementById('fundacionesPerformanceBody');
+                tbody.innerHTML = fundaciones.map(f => `
+                    <tr>
+                        <td>${f.nombre}</td>
+                        <td>${f.ciudad}</td>
+                        <td>
+                            <span class="badge ${f.porcentaje_ocupacion > 80 ? 'badge-danger' : f.porcentaje_ocupacion > 60 ? 'badge-warning' : 'badge-success'}">${f.porcentaje_ocupacion}%</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${f.porcentaje_ocupacion}%"></div>
+                            </div>
+                        </td>
+                        <td>${f.mascotas_disponibles}</td>
+                        <td>${f.adopciones_ultimo_ano}</td>
+                        <td>${f.donaciones_ultimo_ano.toLocaleString()}</td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        // Funciones para obtener datos con cache
+        async function fetchMascotasData() {
+            const especie = document.getElementById('filterEspecie')?.value || '';
+            const tamano = document.getElementById('filterTamano')?.value || '';
+            const edad = document.getElementById('filterEdad')?.value || '';
+            const search = document.getElementById('searchMascotas')?.value || '';
+            
+            let url = `${API_URL}/mascotas?limit=100`;
+            if (especie) url += `&especie=${especie}`;
+            if (tamano) url += `&tamano=${tamano}`;
+            if (edad) url += `&edad=${edad}`;
+            if (search) url += `&search=${search}`;
+
+            const response = await fetch(url);
+            return await response.json();
+        }
+
+        // Cargar Mascotas con paginación
+        async function loadMascotas() {
+            // Usar datos cacheados si están disponibles y los filtros no han cambiado
+            if (dataCache.mascotas && !filtersChanged()) {
+                renderMascotas(dataCache.mascotas);
+                return;
+            }
+
+            try {
+                const mascotas = await fetchMascotasData();
+                dataCache.mascotas = mascotas;
+                renderMascotas(mascotas);
+            } catch (error) {
+                console.error('Error loading mascotas:', error);
+                showAlert('Error al cargar las mascotas', 'error');
+            }
+        }
+
+        function renderMascotas(mascotas) {
+            const grid = document.getElementById('mascotasGrid');
+            
+            // Calcular paginación
+            const totalPages = Math.ceil(mascotas.length / mascotasPerPage);
+            const startIndex = (mascotasCurrentPage - 1) * mascotasPerPage;
+            const endIndex = startIndex + mascotasPerPage;
+            const paginatedMascotas = mascotas.slice(startIndex, endIndex);
+            
+            if (paginatedMascotas.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+                        <i class="fas fa-search" style="font-size: 50px; color: #6b7280; margin-bottom: 20px;"></i>
+                        <h3 style="color: #6b7280;">No se encontraron mascotas</h3>
+                        <p>Intenta ajustar los filtros de búsqueda</p>
+                    </div>
+                `;
+            } else {
+                grid.innerHTML = paginatedMascotas.map(m => `
+                    <div class="pet-card">
+                        <div class="pet-card-image">${m.especie === 'perro' ? '<i class="fas fa-dog"></i>' : '<i class="fas fa-cat"></i>'}</div>
+                        <div class="pet-card-body">
+                            <h3 class="pet-card-title">${m.nombre}</h3>
+                            <div class="pet-card-info">
+                                <span class="badge badge-info">${m.raza}</span>
+                                <span class="badge badge-primary">${m.edad_anos} años ${m.edad_meses} meses</span>
+                                <span class="badge badge-info">${m.sexo}</span>
+                                <span class="badge badge-info">${m.tamano}</span>
+                            </div>
+                            <p>${m.descripcion || 'Sin descripción'}</p>
+                            <p><strong><i class="fas fa-building"></i> Fundación:</strong> ${m.fundacion}</p>
+                            <p><strong><i class="fas fa-map-marker-alt"></i> Ciudad:</strong> ${m.ciudad}</p>
+                            <div class="pet-card-actions">
+                                <button class="btn btn-primary btn-sm" onclick="adoptarMascota(${m.id})"><i class="fas fa-heart"></i> Adoptar</button>
+                                <button class="btn btn-outline btn-sm" onclick="verDetalles(${m.id})"><i class="fas fa-eye"></i> Detalles</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // Renderizar paginación
+            renderPagination(totalPages, mascotasCurrentPage, 'mascotasPagination', (page) => {
+                mascotasCurrentPage = page;
+                renderMascotas(dataCache.mascotas);
+            });
+        }
+
+        // Función para verificar si los filtros han cambiado
+        function filtersChanged() {
+            // En una implementación real, compararíamos con el estado anterior
+            // Por simplicidad, asumimos que siempre cambian
+            return true;
+        }
+
+        // Renderizar paginación
+        function renderPagination(totalPages, currentPage, containerId, onPageChange) {
+            const container = document.getElementById(containerId);
+            if (totalPages <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            let paginationHTML = '';
+            
+            // Botón anterior
+            if (currentPage > 1) {
+                paginationHTML += `<button class="pagination-btn" onclick="onPageChange(${currentPage - 1})"><i class="fas fa-chevron-left"></i></button>`;
+            }
+            
+            // Números de página
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === currentPage) {
+                    paginationHTML += `<button class="pagination-btn active">${i}</button>`;
+                } else if (
+                    i === 1 || 
+                    i === totalPages || 
+                    (i >= currentPage - 1 && i <= currentPage + 1)
+                ) {
+                    paginationHTML += `<button class="pagination-btn" onclick="onPageChange(${i})">${i}</button>`;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    paginationHTML += `<span class="pagination-btn">...</span>`;
+                }
+            }
+            
+            // Botón siguiente
+            if (currentPage < totalPages) {
+                paginationHTML += `<button class="pagination-btn" onclick="onPageChange(${currentPage + 1})"><i class="fas fa-chevron-right"></i></button>`;
+            }
+            
+            container.innerHTML = paginationHTML;
+        }
+
+        // Cargar Adopciones
+        async function loadAdopciones() {
+            if (dataCache.adopciones) {
+                renderAdopciones(dataCache.adopciones);
+                return;
+            }
+
+            try {
+                const headers = authToken ? { 'Authorization': `Bearer ${authToken}` } : {};
+                const response = await fetch(`${API_URL}/adopciones?limit=100`, { headers });
+                const adopciones = await response.json();
+                
+                dataCache.adopciones = adopciones;
+                renderAdopciones(adopciones);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function renderAdopciones(adopciones) {
+            const tbody = document.getElementById('adopcionesTableBody');
+            tbody.innerHTML = adopciones.map(a => `
+                <tr>
+                    <td>${a.id}</td>
+                    <td>${a.mascota_nombre} (${a.especie})</td>
+                    <td>${a.usuario_nombre} ${a.usuario_apellido}</td>
+                    <td>${a.fundacion_nombre}</td>
+                    <td>${new Date(a.fecha_solicitud).toLocaleDateString()}</td>
+                    <td><span class="badge badge-${getBadgeClass(a.estado)}">${a.estado}</span></td>
+                    <td>
+                        <button class="btn btn-primary btn-sm" onclick="verAdopcion(${a.id})"><i class="fas fa-eye"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Cargar Donaciones
+        async function loadDonaciones() {
+            if (dataCache.donaciones) {
+                renderDonaciones(dataCache.donaciones);
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/donaciones?limit=100`);
+                const donaciones = await response.json();
+                
+                dataCache.donaciones = donaciones;
+                renderDonaciones(donaciones);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function renderDonaciones(donaciones) {
+            const tbody = document.getElementById('donacionesTableBody');
+            tbody.innerHTML = donaciones.map(d => `
+                <tr>
+                    <td>${d.id}</td>
+                    <td>${d.fundacion_nombre}</td>
+                    <td>${d.monto.toLocaleString()}</td>
+                    <td>${d.metodo_pago}</td>
+                    <td>${new Date(d.fecha).toLocaleDateString()}</td>
+                    <td><span class="badge badge-${d.estado === 'completada' ? 'success' : 'danger'}">${d.estado}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        // Cargar Fundaciones
+        async function fetchFundacionesData() {
+            const response = await fetch(`${API_URL}/fundaciones`);
+            return await response.json();
+        }
+
+        async function loadFundaciones() {
+            if (dataCache.fundaciones) {
+                renderFundaciones(dataCache.fundaciones);
+                return;
+            }
+
+            try {
+                const fundaciones = await fetchFundacionesData();
+                dataCache.fundaciones = fundaciones;
+                renderFundaciones(fundaciones);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function renderFundaciones(fundaciones) {
+            const grid = document.getElementById('fundacionesGrid');
+            grid.innerHTML = fundaciones.map(f => `
+                <div class="card">
+                    <h3 style="color: var(--primary); margin-bottom: 10px;"><i class="fas fa-building"></i> ${f.nombre}</h3>
+                    <p><strong><i class="fas fa-map-marker-alt"></i> Ciudad:</strong> ${f.ciudad}, ${f.departamento}</p>
+                    <p><strong><i class="fas fa-phone"></i> Teléfono:</strong> ${f.telefono}</p>
+                    <p><strong><i class="fas fa-user"></i> Contacto:</strong> ${f.contacto}</p>
+                    <p><strong><i class="fas fa-home"></i> Capacidad:</strong> ${f.capacidad_actual}/${f.capacidad_maxima}</p>
+                    <p>${f.descripcion}</p>
+                    ${f.sitio_web ? `<a href="${f.sitio_web}" target="_blank" class="btn btn-outline btn-sm"><i class="fas fa-external-link-alt"></i> Visitar Sitio Web</a>` : ''}
+                </div>
+            `).join('');
+        }
+
+        // Cargar Seguimientos
+        async function loadSeguimientos() {
+            if (dataCache.seguimientos) {
+                renderSeguimientos(dataCache.seguimientos);
+                return;
+            }
+
+            try {
+                const headers = authToken ? { 'Authorization': `Bearer ${authToken}` } : {};
+                const response = await fetch(`${API_URL}/seguimientos`, { headers });
+                const seguimientos = await response.json();
+                
+                dataCache.seguimientos = seguimientos;
+                renderSeguimientos(seguimientos);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function renderSeguimientos(seguimientos) {
+            const tbody = document.getElementById('seguimientosTableBody');
+            tbody.innerHTML = seguimientos.map(s => `
+                <tr>
+                    <td>${s.id}</td>
+                    <td>${s.mascota_nombre}</td>
+                    <td>${new Date(s.fecha_seguimiento).toLocaleDateString()}</td>
+                    <td>${s.tipo_seguimiento}</td>
+                    <td><span class="badge badge-${getEstadoMascotaBadge(s.estado_mascota)}">${s.estado_mascota}</span></td>
+                    <td>${s.observaciones}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Funciones auxiliares
+        function getBadgeClass(estado) {
+            const classes = {
+                'completada': 'success',
+                'aprobada': 'info',
+                'en_revision': 'warning',
+                'solicitada': 'warning',
+                'rechazada': 'danger',
+                'cancelada': 'danger'
+            };
+            return classes[estado] || 'info';
+        }
+
+        function getEstadoMascotaBadge(estado) {
+            const classes = {
+                'excelente': 'success',
+                'bueno': 'success',
+                'regular': 'warning',
+                'preocupante': 'danger'
+            };
+            return classes[estado] || 'info';
+        }
+
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertClass = type === 'success' ? 'alert-success' : type === 'error' ? 'alert-error' : 'alert-info';
+            
+            alertContainer.innerHTML = `
+                <div class="alert ${alertClass} show">
+                    ${message}
+                </div>
+            `;
+
+            setTimeout(() => {
+                alertContainer.innerHTML = '';
+            }, 5000);
+        }
+
+        // Funciones de Modal
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function showRegisterModal() {
+            document.getElementById('registerModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function showAddPetModal() {
+            if (!authToken) {
+                showAlert('Debes iniciar sesión para agregar mascotas', 'error');
+                return;
+            }
+            showAlert('Funcionalidad en desarrollo', 'info');
+        }
+
+        function showDonationModal() {
+            if (!authToken) {
+                showAlert('Debes iniciar sesión para donar', 'error');
+                return;
+            }
+            showAlert('Funcionalidad en desarrollo', 'info');
+        }
+
+        function showFollowUpModal() {
+            if (!authToken) {
+                showAlert('Debes iniciar sesión para crear seguimientos', 'error');
+                return;
+            }
+            showAlert('Funcionalidad en desarrollo', 'info');
+        }
+
+        async function adoptarMascota(mascotaId) {
+            if (!authToken) {
+                showAlert('Debes iniciar sesión para adoptar', 'error');
+                showLoginModal();
+                return;
+            }
+
+            if (!confirm('¿Estás seguro de que deseas solicitar la adopción de esta mascota?')) {
+                return;
+            }
+
+            try {
+                // Obtener información de la mascota para conocer su fundación
+                const mascotaResponse = await fetch(`${API_URL}/mascotas/${mascotaId}`);
+                const mascota = await mascotaResponse.json();
+
+                const response = await fetch(`${API_URL}/adopciones`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({
+                        mascota_id: mascotaId,
+                        fundacion_id: mascota.fundacion_id,
+                        comentarios: 'Solicitud de adopción'
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showAlert('Solicitud de adopción enviada exitosamente', 'success');
+                    // Invalidar cache de adopciones
+                    dataCache.adopciones = null;
+                    loadMascotas();
+                } else {
+                    showAlert(data.error || 'Error al solicitar adopción', 'error');
+                }
+            } catch (error) {
+                showAlert('Error de conexión', 'error');
+            }
+        }
+
+        function verDetalles(mascotaId) {
+            showAlert('Funcionalidad de detalles en desarrollo', 'info');
+        }
+
+        function verAdopcion(adopcionId) {
+            showAlert('Funcionalidad de detalles en desarrollo', 'info');
+        }
+
+        function loadPublicData() {
+            loadMascotas();
+            loadFundaciones();
+        }
+
+        // Cerrar modales al hacer clic fuera
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>

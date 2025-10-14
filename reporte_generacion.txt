@@ -1,0 +1,53 @@
+
+REPORTE DE GENERACIÓN DE DATOS
+===============================
+Fecha: 11/10/2025, 11:52:09 a. m.
+Base de datos: adopcion_animal_db
+Total registros: 998.016
+Tiempo de ejecución: 1.07 minutos
+
+DETALLE POR TABLA:
+  - dim_fecha: 3.652 registros
+  - usuarios: 80.000 registros
+  - fundaciones: 800 registros
+  - mascotas: 150.000 registros
+  - adopciones: 400.000 registros
+  - donaciones: 300.000 registros
+  - seguimientos: 50.000 registros
+  - cuidados_temporales: 15.548 registros
+
+DISTRIBUCIÓN FUNCIONAL:
+  - Usuarios: 80.000
+    * Adoptantes: ~72.800
+    * Fundaciones: 800
+    * Cuidadores: ~4.800
+    * Administradores: ~800
+  
+  - Mascotas: 150.000
+    * Aproximadamente 60% perros, 40% gatos
+    * Estados distribuidos: 35% disponible, 40% adoptado, 15% en proceso, 10% cuidado temporal
+  
+  - Adopciones: 400.000
+    * Estados: 55% completadas, 15% aprobadas, 15% en revisión, 10% rechazadas, 5% canceladas
+  
+  - Donaciones: 300.000
+    * 96% exitosas, 4% fallidas
+    * Montos entre $10,000 y $500,000 COP
+  
+  - Seguimientos: 50.000
+    * Estados: 60% excelente, 30% bueno, 7% regular, 3% preocupante
+  
+  - Cuidados Temporales: 15.548
+    * Estados: 70% finalizados, 20% activos, 10% cancelados
+
+CALIDAD DE DATOS:
+  ✅ Sin emails duplicados
+  ✅ Fechas coherentes y secuenciales
+  ✅ Relaciones válidas entre tablas
+  ✅ Distribución realista de estados
+  ✅ Datos demográficos colombianos
+
+SIGUIENTE PASO:
+  Para Azure SQL Database, exportar esta estructura y datos usando:
+  mysqldump -u root adopcion_animal_db > backup.sql
+  Luego importar en Azure SQL Database con ajustes de sintaxis.
